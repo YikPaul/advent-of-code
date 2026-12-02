@@ -44,7 +44,7 @@ int main() {
             }
         }
 
-        if (matches > 1) {
+        if (matches > 0) {
             repeated_nums[dup_total] = num[i];
             repeat_counts[dup_total] = matches;
             dup_total++;
@@ -75,5 +75,32 @@ int main() {
         product *= repeated_nums[i];
     }
         printf("\nProduct of the top 3 numbers: %.0lf\n", product);
+printf("THIS IS THE START OF DAY ONE ,PART TWO\n");
+printf("This part is for getting the least frequent numbers in the list\n");
+
+//Sorting both arrays in the reverse order
+    for (int i = 0; i < dup_total - 1; i++) {
+        for (int j = i + 1; j < dup_total; j++) {
+            if (repeat_counts[j] < repeat_counts[i]) {
+            //swap the counts
+                int temp_count = repeat_counts[i];
+                repeat_counts[i] = repeat_counts[j];
+                repeat_counts[j] = temp_count;
+
+            //swap the matching numbers so they stay paired!
+                int temp_num = repeated_nums[i];
+                repeated_nums[i] = repeated_nums[j];
+                repeated_nums[j] = temp_num;
+            }
+        }
+    }
+//printing the least 3 and calculating their product
+    double product_least = 1; 
+    printf("Top 3 least repeated numbers:\n");
+    for (int i = 0; i < 3 && dup_total; i++) {
+        printf("#%d: Number %d (repeated %d times)\n", i + 1, repeated_nums[i], repeat_counts[i]);
+        product_least *= repeated_nums[i];
+    }
+        printf("\nProduct of the leat 3 frequent numbers: %.0lf\n", product_least);
 return 0;    
 }
